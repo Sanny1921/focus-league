@@ -1,0 +1,67 @@
+# Focus League
+
+An anonymous focus timer with a daily and weekly leaderboard, built for a student group
+that wants consistency and healthy competition without turning it into a social network.
+
+Start the clock only for work that moves your goals: competitive programming, open source
+and GSoC, your own AI/ML tracks, speaking practice. Assignments, event planning and busy
+work do not count.
+
+## What it does
+
+- **No accounts.** A random device id lives in `localStorage`. Clearing site data gives you
+  a fresh identity.
+- **Anonymous board.** Everyone shows up as `Anon K7QF`. You see your own row marked, and
+  nothing about anyone else.
+- **Daily and weekly views.** Day and week boundaries are Asia/Kolkata (Monday week start).
+- **Server-timed.** The browser never reports a duration. `POST /api/start` stamps the
+  server time, `POST /api/stop` computes the elapsed seconds, so editing the page or the
+  clock does nothing.
+
+## Honesty rules
+
+- Sessions under 60 seconds are discarded.
+- A single session is capped at 4 hours; abandoned sessions are swept to 4 hours.
+- A device can count at most 12 hours per day and 24 sessions per day.
+- New devices per network are capped at 6 per day, so one person cannot flood the board.
+- Only `ended` sessions with counted time appear on the board.
+
+## Stack
+
+- Static frontend: `index.html`, `styles.css`, `app.js` (no build step, no framework).
+- API: Vercel serverless functions in `api/`, Node 20, `pg` against Postgres.
+- Database: Supabase Postgres (`db/schema.sql`), direct connection over the pooler.
+
+## Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/start` | Start (or resume) a session for a device and category |
+| POST | `/api/stop` | Stop a session, compute counted seconds, return rank |
+| GET | `/api/board?period=day\|week&deviceId=` | Leaderboard with your row marked |
+| GET | `/api/me?deviceId=` | Your totals, streak, ranks, running session |
+| GET | `/api/health` | Liveness and database check |
+
+## Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection string (Supabase pooler, SSL on) |
+| `IP_SALT` | Salt for the hashed IP used by the per-network device cap |
+
+## Local development
+
+```bash
+npm install
+# create the tables once
+psql "$DATABASE_URL" -f db/schema.sql
+npx vercel dev
+```
+
+## Deploy
+
+```bash
+npx vercel --prod
+```
+
+Set `DATABASE_URL` and `IP_SALT` in the project environment first.
