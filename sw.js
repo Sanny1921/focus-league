@@ -1,4 +1,4 @@
-var CACHE = 'focus-league-v2';
+var CACHE = 'focus-league-v3';
 var ASSETS = ['/', '/leaderboard', '/stats', '/about', '/styles.css', '/js/common.js', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', function (event) {
