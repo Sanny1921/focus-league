@@ -1,8 +1,10 @@
-var CACHE = 'focus-league-v1';
-var ASSETS = ['/', '/styles.css', '/app.js', '/manifest.webmanifest', '/icon.svg'];
+var CACHE = 'focus-league-v2';
+var ASSETS = ['/', '/leaderboard', '/stats', '/how', '/about', '/styles.css', '/js/common.js', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', function (event) {
-  event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+  event.waitUntil(caches.open(CACHE).then(function (cache) {
+    return cache.addAll(ASSETS);
+  }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (event) {

@@ -1,0 +1,107 @@
+/* Shared helpers for every page. */
+(function () {
+  'use strict';
+
+  var CATS = {
+    dsa: 'DSA / CP',
+    opensource: 'Open source',
+    aiml: 'AI / ML',
+    speaking: 'Speaking'
+  };
+
+  var CAT_ICONS = {
+    dsa: '<path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    opensource: '<circle cx="12" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.6v3.2M10.6 12.4 7.4 15.6M13.4 12.4l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    aiml: '<rect x="7" y="7" width="10" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+    speaking: '<rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+  };
+
+  function uuid() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    var b = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = [];
+    for (var i = 0; i < 16; i += 1) h.push((b[i] + 0x100).toString(16).slice(1));
+    return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10).join('');
+  }
+
+  function deviceId() {
+    var id = null;
+    try { id = localStorage.getItem('fl.device'); } catch (e) { id = null; }
+    if (!id || !/^[0-9a-f-]{36}$/i.test(id)) {
+      id = uuid();
+      try { localStorage.setItem('fl.device', id); } catch (e) { /* private mode */ }
+    }
+    return id;
+  }
+
+  function api(path, opts) {
+    var options = opts || {};
+    return fetch(path, {
+      method: options.method || 'GET',
+      headers: { 'content-type': 'application/json' },
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error(data.message || data.error || 'Request failed');
+          err.code = data.error;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function fmtClock(ms) {
+    var total = Math.max(0, Math.floor(ms / 1000));
+    return pad(Math.floor(total / 3600)) + ':' + pad(Math.floor((total % 3600) / 60)) + ':' + pad(total % 60);
+  }
+
+  function fmtShort(secs) {
+    if (!secs) return '0m';
+    var h = Math.floor(secs / 3600);
+    var m = Math.round((secs % 3600) / 60);
+    if (h && m) return h + 'h ' + m + 'm';
+    if (h) return h + 'h';
+    if (m) return m + 'm';
+    return secs + 's';
+  }
+
+  function timeAgo(iso) {
+    var diff = Date.now() - new Date(iso).getTime();
+    var mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return mins + 'm ago';
+    var hours = Math.floor(mins / 60);
+    if (hours < 24) return hours + 'h ago';
+    var days = Math.floor(hours / 24);
+    return days === 1 ? 'yesterday' : days + 'd ago';
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 3200);
+  }
+
+  window.FL = {
+    CATS: CATS,
+    CAT_ICONS: CAT_ICONS,
+    deviceId: deviceId(),
+    api: api,
+    fmtClock: fmtClock,
+    fmtShort: fmtShort,
+    timeAgo: timeAgo,
+    toast: toast
+  };
+}());

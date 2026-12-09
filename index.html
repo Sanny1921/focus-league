@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Focus League - anonymous focus hours</title>
-<meta name="description" content="Start a timer when you do work that moves your goals. See how you rank on an anonymous daily and weekly leaderboard. No login, no identities.">
+<title>Focus League - anonymous focus timer</title>
+<meta name="description" content="Start a timer when you do work that moves your goals, and see where you stand on an anonymous daily and weekly leaderboard. No login, no identities.">
 <meta name="theme-color" content="#07070b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,26 +13,26 @@
 <meta property="og:type" content="website">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body data-page="timer">
 <div class="glow" aria-hidden="true"></div>
 
 <header class="topbar">
   <a class="brand" href="/">
     <svg viewBox="0 0 32 32" aria-hidden="true" class="brand-mark">
-      <circle cx="16" cy="16" r="12" fill="none" stroke="url(#bg1)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="56 20" transform="rotate(-90 16 16)"/>
+      <circle cx="16" cy="16" r="12" fill="none" stroke="#8b6bff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="56 20" transform="rotate(-90 16 16)"/>
       <circle cx="16" cy="16" r="3.2" fill="#ffb057"/>
-      <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#8b6bff"/><stop offset="1" stop-color="#4a7dff"/>
-      </linearGradient></defs>
     </svg>
     <span>Focus League</span>
   </a>
-  <button class="icon-btn" id="infoBtn" aria-label="How this works">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5M12 7.6v.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-  </button>
+  <nav class="topnav" aria-label="Main">
+    <a class="nav-link is-on" aria-current="page" href="/">Timer</a>
+    <a class="nav-link" href="/leaderboard">Leaderboard</a>
+    <a class="nav-link" href="/stats">My stats</a>
+    <a class="nav-link" href="/how">What counts</a>
+    <a class="nav-link" href="/about">About</a>
+  </nav>
 </header>
 
 <main>
@@ -43,7 +43,7 @@
         <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="88"/>
       </svg>
       <div class="ring-inner">
-        <div class="digits" id="digits" aria-live="off">00:00:00</div>
+        <div class="digits" id="digits">00:00:00</div>
         <div class="ring-sub" id="ringSub">ready when you are</div>
       </div>
     </div>
@@ -77,95 +77,63 @@
   </section>
 
   <section class="stats" aria-label="Your numbers">
-    <div class="stat">
+    <a class="stat" href="/stats">
       <span class="stat-label">Today</span>
       <span class="stat-value" id="statToday">0m</span>
-    </div>
-    <div class="stat">
+    </a>
+    <a class="stat" href="/stats">
       <span class="stat-label">This week</span>
       <span class="stat-value" id="statWeek">0m</span>
-    </div>
-    <div class="stat">
+    </a>
+    <a class="stat" href="/stats">
       <span class="stat-label">Streak</span>
       <span class="stat-value" id="statStreak">0d</span>
-    </div>
-    <div class="stat">
+    </a>
+    <a class="stat" href="/leaderboard">
       <span class="stat-label">Rank</span>
       <span class="stat-value" id="statRank">-</span>
-    </div>
+    </a>
   </section>
 
-  <section class="board" aria-label="Leaderboard">
-    <div class="board-head">
-      <h2>Leaderboard</h2>
-      <div class="seg" role="tablist" aria-label="Leaderboard period">
-        <button class="seg-btn is-on" data-period="day" role="tab" aria-selected="true" type="button">Today</button>
-        <button class="seg-btn" data-period="week" role="tab" aria-selected="false" type="button">This week</button>
-      </div>
+  <section class="card">
+    <div class="card-head">
+      <h2>Today's board</h2>
+      <a class="text-link" href="/leaderboard">Full board
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
-    <p class="board-meta" id="boardMeta">Everyone is anonymous here. Only your own row is marked.</p>
-    <ol class="rows" id="rows"></ol>
-    <div class="empty" id="empty" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <p id="emptyText">Nothing on the board yet. Be the first to log real focus.</p>
-    </div>
+    <ol class="rows rows-mini" id="miniRows"></ol>
+    <p class="card-note" id="miniNote">Everyone is anonymous. Only your row is marked.</p>
   </section>
 </main>
 
 <footer class="foot">
   <p>No accounts, no names, no emails. Your device id lives in this browser only. Times are server-timed so the board stays honest.</p>
-  <p class="foot-sub">Built for the Dream Package group · <button class="link-btn" id="rulesBtn" type="button">What counts</button></p>
+  <p class="foot-sub">Built for the Dream Package group · <a class="text-link" href="/about">About</a></p>
 </footer>
 
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-head">
-      <h3 id="sheetTitle">What counts as focus</h3>
-      <button class="icon-btn" id="sheetClose" aria-label="Close">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="sheet-body">
-      <p class="sheet-lead">Start the timer only for work that actually moves your goals.</p>
-      <div class="two-col">
-        <div>
-          <h4 class="ok">Counts</h4>
-          <ul>
-            <li>Competitive programming, DSA practice</li>
-            <li>Open source, GSoC work</li>
-            <li>Your own AI/ML tracks</li>
-            <li>Speaking lab practice</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="no">Does not count</h4>
-          <ul>
-            <li>Assignments and submissions</li>
-            <li>Event planning, club work</li>
-            <li>After-shoot edits, admin</li>
-            <li>Scrolling that feels like study</li>
-          </ul>
-        </div>
-      </div>
-      <h4>How the board stays honest</h4>
-      <ul>
-        <li>The server starts and stops your clock, not the browser.</li>
-        <li>Sessions under a minute are dropped. A session caps at 4 hours.</li>
-        <li>Your day caps at 12 counted hours, and the board only keeps days it can verify.</li>
-        <li>New devices from one network are limited per day, so one person cannot flood the board.</li>
-      </ul>
-      <h4>Your privacy</h4>
-      <ul>
-        <li>No login, no name, no email. You get a random tag like <span class="tag-sample">Anon K7QF</span>.</li>
-        <li>Only you can tell which row is yours. Nobody can look you up.</li>
-        <li>Clearing site data gives you a fresh identity and a fresh streak.</li>
-      </ul>
-    </div>
-  </div>
-</div>
+<nav class="tabbar" aria-label="Pages">
+  <a class="tab is-on" aria-current="page" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.5V13l2.5 1.8M9 3h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>Timer</span>
+  </a>
+  <a class="tab" href="/leaderboard">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 5H4.5v2A3.5 3.5 0 0 0 8 10.5M17 5h2.5v2A3.5 3.5 0 0 1 16 10.5M12 13v5M8.5 20.5h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>Board</span>
+  </a>
+  <a class="tab" href="/stats">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Stats</span>
+  </a>
+  <a class="tab" href="/how">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5M12 7.6v.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Rules</span>
+  </a>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/app.js" defer></script>
+<script src="/js/common.js" defer></script>
+<script src="/js/timer.js" defer></script>
 </body>
 </html>

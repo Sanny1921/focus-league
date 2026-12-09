@@ -26,6 +26,19 @@ work do not count.
 - New devices per network are capped at 6 per day, so one person cannot flood the board.
 - Only `ended` sessions with counted time appear on the board.
 
+## Pages
+
+| Route | Page |
+| --- | --- |
+| `/` | Timer, today's quick stats and the top of today's board |
+| `/leaderboard` | Full board, today or this week (`?period=week`) |
+| `/stats` | Your totals, streak, best day, last 7 days, recent sessions |
+| `/how` | What counts, how the board stays honest, privacy |
+| `/about` | Why it exists and how it is built |
+
+Mobile uses a bottom tab bar; wide screens get the top nav. Every page is a real
+document (clean URLs on Vercel), so links, back button and refreshes all work.
+
 ## Stack
 
 - Static frontend: `index.html`, `styles.css`, `app.js` (no build step, no framework).
@@ -40,6 +53,7 @@ work do not count.
 | POST | `/api/stop` | Stop a session, compute counted seconds, return rank |
 | GET | `/api/board?period=day\|week&deviceId=` | Leaderboard with your row marked |
 | GET | `/api/me?deviceId=` | Your totals, streak, ranks, running session |
+| GET | `/api/history?deviceId=` | Last 14 days of daily totals and your 12 recent sessions |
 | GET | `/api/health` | Liveness and database check |
 
 ## Environment
