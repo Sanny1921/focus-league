@@ -1,6 +1,4 @@
 -- Focus League schema
-create extension if not exists pgcrypto;
-
 create table if not exists devices (
   id          uuid primary key,
   label       text not null,

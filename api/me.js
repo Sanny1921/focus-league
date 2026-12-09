@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
     );
 
     const days = await db.query(
-      `select (started_at at time zone 'Asia/Kolkata')::date as d,
+      `select to_char((started_at at time zone 'Asia/Kolkata')::date, 'YYYY-MM-DD') as d,
               sum(counted_seconds)::int as secs,
               count(*)::int as n
          from sessions
@@ -49,7 +49,7 @@ module.exports = async (req, res) => {
 
     const byDay = new Map();
     for (const row of days.rows) {
-      const key = row.d.slice(0, 10);
+      const key = String(row.d).slice(0, 10);
       byDay.set(key, { secs: row.secs, n: row.n });
     }
 
