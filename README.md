@@ -21,7 +21,7 @@ work do not count.
 ## Honesty rules
 
 - Sessions under 60 seconds are discarded.
-- A single session is capped at 4 hours; abandoned sessions are swept to 4 hours.
+- A single session is capped at 4 hours. A session nobody stops is dropped after 4 hours (counted 0), so an open tab cannot farm hours.
 - A device can count at most 12 hours per day and 24 sessions per day.
 - New devices per network are capped at 6 per day, so one person cannot flood the board.
 - Only `ended` sessions with counted time appear on the board.
