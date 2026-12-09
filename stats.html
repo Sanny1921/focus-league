@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My stats - Focus League</title>
 <meta name="description" content="Your own focus hours, streak, best day and recent sessions. Nothing here is tied to a name.">
-<meta name="theme-color" content="#07070b">
+<meta name="theme-color" content="#06060a">
+<meta property="og:title" content="My stats - Focus League">
+<meta property="og:description" content="Your own focus hours, streak and last seven days. Nothing here is tied to a name.">
+<meta property="og:type" content="website">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body data-page="stats">
@@ -15,17 +22,29 @@
 
 <header class="topbar">
   <a class="brand" href="/">
-    <svg viewBox="0 0 32 32" aria-hidden="true" class="brand-mark">
-      <circle cx="16" cy="16" r="12" fill="none" stroke="#8b6bff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="56 20" transform="rotate(-90 16 16)"/>
-      <circle cx="16" cy="16" r="3.2" fill="#ffb057"/>
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="12" fill="none" stroke="#8b6bff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="54 22" transform="rotate(-90 16 16)"/>
+      <circle cx="16" cy="16" r="3.4" fill="#ff8f4d"/>
     </svg>
     <span>Focus League</span>
   </a>
-  <nav class="topnav" aria-label="Main">
-    <a class="nav-link" href="/">Timer</a>
-    <a class="nav-link" href="/leaderboard">Leaderboard</a>
-    <a class="nav-link is-on" aria-current="page" href="/stats">My stats</a>
-    <a class="nav-link" href="/about">About</a>
+  <nav class="topnav" aria-label="Pages">
+    <a class="nav-link" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6v4.6l3 1.9"/></svg>
+      Timer
+    </a>
+    <a class="nav-link" href="/leaderboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5H4.6v1.8A3.4 3.4 0 0 0 8 10.2M17 5h2.4v1.8A3.4 3.4 0 0 1 16 10.2M12 13v4.6M8.6 20.4h6.8"/></svg>
+      Leaderboard
+    </a>
+    <a class="nav-link is-on" aria-current="page" href="/stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V6M19 19v-5"/><path d="M3.4 19.6h17.2"/></svg>
+      My stats
+    </a>
+    <a class="nav-link" href="/about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 11.2v5.2M12 8.2v.1"/></svg>
+      About
+    </a>
   </nav>
 </header>
 
@@ -35,22 +54,22 @@
     <p>You are <span class="tag" id="myTag">Anon ----</span> on this device. Nobody else can tell.</p>
   </div>
 
-  <section class="stats" aria-label="Your numbers">
-    <div class="stat">
-      <span class="stat-label">Today</span>
-      <span class="stat-value" id="statToday">0m</span>
+  <section class="tiles is-kpi" aria-label="Your numbers">
+    <div class="tile">
+      <span class="tile-label">Today</span>
+      <span class="tile-value" id="statToday">&ndash;</span>
     </div>
-    <div class="stat">
-      <span class="stat-label">This week</span>
-      <span class="stat-value" id="statWeek">0m</span>
+    <div class="tile">
+      <span class="tile-label">This week</span>
+      <span class="tile-value" id="statWeek">&ndash;</span>
     </div>
-    <div class="stat">
-      <span class="stat-label">Streak</span>
-      <span class="stat-value" id="statStreak">0d</span>
+    <div class="tile">
+      <span class="tile-label">Streak</span>
+      <span class="tile-value is-accent" id="statStreak">&ndash;</span>
     </div>
-    <div class="stat">
-      <span class="stat-label">Best day</span>
-      <span class="stat-value" id="statBest">0m</span>
+    <div class="tile">
+      <span class="tile-label">Best day</span>
+      <span class="tile-value" id="statBest">&ndash;</span>
     </div>
   </section>
 
@@ -59,7 +78,7 @@
       <h2>Last 7 days</h2>
       <span class="card-note" id="weekNote"></span>
     </div>
-    <div class="chart" id="chart" aria-label="Focus hours for the last 7 days"></div>
+    <div class="chart" id="chart" role="img" aria-label="Focus time for the last seven days"></div>
   </section>
 
   <section class="card">
@@ -69,8 +88,11 @@
     </div>
     <ul class="sessions" id="sessions"></ul>
     <div class="empty" id="empty" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke-dasharray="3 3"/><path d="M12 8.6v6.8M8.6 12h6.8"/></svg>
+      </span>
       <p>No sessions yet. Start the clock on the timer page.</p>
+      <a class="text-link" href="/">Start the clock</a>
     </div>
   </section>
 
@@ -82,23 +104,25 @@
 
 <footer class="foot">
   <p>No accounts, no names, no emails. One random device id in this browser links you to your board row; the server stores that row, your sessions, and a hashed network signal used only for abuse limits.</p>
-  <p class="foot-sub">Built for the Dream Package group · <a class="text-link" href="/about">About</a></p>
+  <p class="foot-sub">Built for the Dream Package group &middot; <a class="text-link" href="/about">About</a></p>
 </footer>
 
 <nav class="tabbar" aria-label="Pages">
   <a class="tab" href="/">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.5V13l2.5 1.8M9 3h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6v4.6l3 1.9"/></svg>
     <span>Timer</span>
   </a>
   <a class="tab" href="/leaderboard">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 5H4.5v2A3.5 3.5 0 0 0 8 10.5M17 5h2.5v2A3.5 3.5 0 0 1 16 10.5M12 13v5M8.5 20.5h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5H4.6v1.8A3.4 3.4 0 0 0 8 10.2M17 5h2.4v1.8A3.4 3.4 0 0 1 16 10.2M12 13v4.6M8.6 20.4h6.8"/></svg>
     <span>Board</span>
   </a>
   <a class="tab is-on" aria-current="page" href="/stats">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V6M19 19v-5"/><path d="M3.4 19.6h17.2"/></svg>
     <span>Stats</span>
   </a>
 </nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="/js/common.js" defer></script>
 <script src="/js/stats.js" defer></script>

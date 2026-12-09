@@ -11,6 +11,7 @@
 
   var params = new URLSearchParams(window.location.search);
   var period = params.get('period') === 'week' ? 'week' : 'day';
+  var first = true;
 
   function setPeriod(next) {
     period = next;
@@ -27,10 +28,51 @@
   }
 
   function load() {
+    if (first) {
+      el.rows.innerHTML = FL.skeleton(5);
+      el.empty.hidden = true;
+      first = false;
+    }
     el.meta.textContent = 'Loading the board.';
     FL.api('/api/board?period=' + period + '&deviceId=' + encodeURIComponent(FL.deviceId))
       .then(render)
       .catch(function () { el.meta.textContent = 'Could not load the board. It will retry.'; });
+  }
+
+  function row(entry, max, index) {
+    var li = document.createElement('li');
+    li.className = 'row' + (entry.you ? ' is-you' : '') + (entry.rank <= 3 ? ' is-top' : '');
+    li.style.animationDelay = Math.min(index * 24, 300) + 'ms';
+
+    var rank = document.createElement('div');
+    rank.className = 'row-rank';
+    rank.textContent = '#' + entry.rank;
+
+    var name = document.createElement('div');
+    name.className = 'row-name';
+    var label = document.createElement('span');
+    label.textContent = 'Anon ' + entry.label;
+    name.appendChild(label);
+    if (entry.you) {
+      var pill = document.createElement('span');
+      pill.className = 'you-pill';
+      pill.textContent = 'you';
+      name.appendChild(pill);
+    }
+
+    var time = document.createElement('div');
+    time.className = 'row-time';
+    time.textContent = FL.fmtShort(entry.secs);
+
+    var bar = document.createElement('div');
+    bar.className = 'row-bar';
+    bar.style.width = Math.max(3, Math.round((entry.secs / Math.max(max, 1)) * 92)) + '%';
+
+    li.appendChild(rank);
+    li.appendChild(name);
+    li.appendChild(time);
+    li.appendChild(bar);
+    return li;
   }
 
   function render(data) {
@@ -67,41 +109,7 @@
     }
     el.meta.textContent = meta;
 
-    entries.forEach(function (entry, index) {
-      var li = document.createElement('li');
-      li.className = 'row' + (entry.you ? ' is-you' : '') + (entry.rank <= 3 ? ' is-top' : '');
-      li.style.animationDelay = Math.min(index * 22, 260) + 'ms';
-
-      var bar = document.createElement('div');
-      bar.className = 'row-bar';
-      bar.style.width = Math.max(3, Math.round((entry.secs / Math.max(max, 1)) * 100)) + '%';
-
-      var rank = document.createElement('div');
-      rank.className = 'row-rank';
-      rank.textContent = '#' + entry.rank;
-
-      var name = document.createElement('div');
-      name.className = 'row-name';
-      var label = document.createElement('span');
-      label.textContent = 'Anon ' + entry.label;
-      name.appendChild(label);
-      if (entry.you) {
-        var pill = document.createElement('span');
-        pill.className = 'you-pill';
-        pill.textContent = 'you';
-        name.appendChild(pill);
-      }
-
-      var time = document.createElement('div');
-      time.className = 'row-time';
-      time.textContent = FL.fmtShort(entry.secs);
-
-      li.appendChild(bar);
-      li.appendChild(rank);
-      li.appendChild(name);
-      li.appendChild(time);
-      el.rows.appendChild(li);
-    });
+    entries.forEach(function (entry, index) { el.rows.appendChild(row(entry, max, index)); });
   }
 
   document.querySelectorAll('.seg-btn').forEach(function (btn) {

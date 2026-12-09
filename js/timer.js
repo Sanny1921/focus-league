@@ -3,13 +3,16 @@
 
   var HOUR_MS = 3600 * 1000;
   var MAX_SESSION_MS = 4 * HOUR_MS;
-  var CIRC = 552.9;
+  var MAX_HOURS = 4;
 
   var el = {
-    card: document.getElementById('timerCard'),
+    hero: document.getElementById('heroCard'),
+    stateText: document.getElementById('stateText'),
+    hourChip: document.getElementById('hourChip'),
     digits: document.getElementById('digits'),
-    ringSub: document.getElementById('ringSub'),
-    ringFill: document.getElementById('ringFill'),
+    heroSub: document.getElementById('heroSub'),
+    railFill: document.getElementById('railFill'),
+    railHead: document.getElementById('railHead'),
     cats: document.getElementById('cats'),
     btn: document.getElementById('mainBtn'),
     label: document.getElementById('ctaLabel'),
@@ -41,32 +44,38 @@
   }
 
   function setRunningUI(running) {
-    el.card.classList.toggle('is-running', running);
+    el.hero.classList.toggle('is-running', running);
     el.btn.classList.toggle('is-stop', running);
+    el.stateText.textContent = running ? 'Running' : 'Idle';
     el.label.textContent = running ? 'Stop and log it' : 'Start focus';
     el.icon.innerHTML = running
-      ? '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'
+      ? '<rect x="7.5" y="7.5" width="9" height="9" rx="2" fill="currentColor"/>'
       : '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>';
     Array.prototype.forEach.call(el.cats.children, function (btn) { btn.disabled = running; });
     el.hint.textContent = running
-      ? 'Keep the tab open. The clock runs on the server, so you can switch pages safely.'
+      ? 'Keep this tab open. The clock runs on the server, so you can switch pages safely.'
       : 'Only work that moves your goals. No assignments, no busy work.';
   }
 
   function paint() {
     if (!state.session) {
       el.digits.textContent = '00:00:00';
-      el.ringSub.textContent = 'ready when you are';
-      el.ringFill.style.strokeDashoffset = String(CIRC);
+      el.heroSub.textContent = 'ready when you are';
+      el.hourChip.textContent = 'hour 1 / ' + MAX_HOURS;
+      el.railFill.style.width = '0%';
+      el.railHead.style.left = '0%';
       return;
     }
+
     var elapsed = Math.max(0, Date.now() - state.startedAt);
     el.digits.textContent = FL.fmtClock(elapsed);
 
-    var hourIndex = Math.floor(elapsed / HOUR_MS) + 1;
+    var hourIndex = Math.min(MAX_HOURS, Math.floor(elapsed / HOUR_MS) + 1);
     var ratio = Math.min(1, (elapsed % HOUR_MS) / HOUR_MS);
-    el.ringFill.style.strokeDashoffset = String(CIRC * (1 - ratio));
-    el.ringSub.textContent = (FL.CATS[state.session.category] || 'Focus') + ' \u00b7 hour ' + hourIndex;
+    el.railFill.style.width = (ratio * 100).toFixed(2) + '%';
+    el.railHead.style.left = (ratio * 100).toFixed(2) + '%';
+    el.hourChip.textContent = 'hour ' + hourIndex + ' / ' + MAX_HOURS;
+    el.heroSub.textContent = (FL.CATS[state.session.category] || 'Focus') + ' session';
 
     var milestone = Math.floor(elapsed / (30 * 60 * 1000));
     if (milestone > state.lastMilestone && milestone > 0) {
@@ -124,7 +133,7 @@
         if (data.discarded) FL.toast('Under a minute, so it was not counted.');
         else if (data.capped) FL.toast('Session capped at 4 hours and logged.');
         else FL.toast('Logged ' + FL.fmtShort(data.countedSeconds) + (auto ? ' (auto-stopped at 4h).' : '. Nice.'));
-        return refresh();
+        return refresh().then(refreshMini);
       })
       .catch(function (err) { FL.toast(err.message || 'Could not stop the timer.'); })
       .then(function () { state.busy = false; el.btn.disabled = false; });
@@ -136,11 +145,47 @@
         el.today.textContent = FL.fmtShort(me.today);
         el.week.textContent = FL.fmtShort(me.week);
         el.streak.textContent = me.streak ? me.streak + 'd' : '0d';
-        el.rank.textContent = me.rankToday ? '#' + me.rankToday : '-';
+        el.rank.textContent = me.rankToday ? '#' + me.rankToday : '\u2013';
         if (me.running && !state.session) begin(me.running);
         else if (!me.running && state.session) endUI();
       })
       .catch(function () { /* keep last values */ });
+  }
+
+  function boardRow(entry, max, index) {
+    var li = document.createElement('li');
+    li.className = 'row' + (entry.you ? ' is-you' : '') + (entry.rank <= 3 ? ' is-top' : '');
+    li.style.animationDelay = Math.min(index * 30, 240) + 'ms';
+
+    var rank = document.createElement('div');
+    rank.className = 'row-rank';
+    rank.textContent = '#' + entry.rank;
+
+    var name = document.createElement('div');
+    name.className = 'row-name';
+    var label = document.createElement('span');
+    label.textContent = 'Anon ' + entry.label;
+    name.appendChild(label);
+    if (entry.you) {
+      var pill = document.createElement('span');
+      pill.className = 'you-pill';
+      pill.textContent = 'you';
+      name.appendChild(pill);
+    }
+
+    var time = document.createElement('div');
+    time.className = 'row-time';
+    time.textContent = FL.fmtShort(entry.secs);
+
+    var bar = document.createElement('div');
+    bar.className = 'row-bar';
+    bar.style.width = Math.max(3, Math.round((entry.secs / Math.max(max, 1)) * 92)) + '%';
+
+    li.appendChild(rank);
+    li.appendChild(name);
+    li.appendChild(time);
+    li.appendChild(bar);
+    return li;
   }
 
   function refreshMini() {
@@ -156,41 +201,7 @@
           return;
         }
         var max = entries[0].secs || 1;
-        top.forEach(function (entry, i) {
-          var li = document.createElement('li');
-          li.className = 'row' + (entry.you ? ' is-you' : '');
-          li.style.animationDelay = (i * 30) + 'ms';
-
-          var bar = document.createElement('div');
-          bar.className = 'row-bar';
-          bar.style.width = Math.max(4, Math.round((entry.secs / max) * 100)) + '%';
-
-          var rank = document.createElement('div');
-          rank.className = 'row-rank';
-          rank.textContent = '#' + entry.rank;
-
-          var name = document.createElement('div');
-          name.className = 'row-name';
-          var label = document.createElement('span');
-          label.textContent = 'Anon ' + entry.label;
-          name.appendChild(label);
-          if (entry.you) {
-            var pill = document.createElement('span');
-            pill.className = 'you-pill';
-            pill.textContent = 'you';
-            name.appendChild(pill);
-          }
-
-          var time = document.createElement('div');
-          time.className = 'row-time';
-          time.textContent = FL.fmtShort(entry.secs);
-
-          li.appendChild(bar);
-          li.appendChild(rank);
-          li.appendChild(name);
-          li.appendChild(time);
-          el.miniRows.appendChild(li);
-        });
+        top.forEach(function (entry, i) { el.miniRows.appendChild(boardRow(entry, max, i)); });
         el.miniNote.textContent = data.total + (data.total === 1 ? ' person' : ' people') + ' on the board today.';
       })
       .catch(function () { el.miniNote.textContent = 'Could not load the board right now.'; });
@@ -216,6 +227,7 @@
   })());
   setRunningUI(false);
   paint();
+  el.miniRows.innerHTML = FL.skeleton(3);
   refresh().then(refreshMini);
 
   setInterval(function () {

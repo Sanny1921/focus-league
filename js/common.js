@@ -73,6 +73,17 @@
     return secs + 's';
   }
 
+  /* Compact form for chart axes: 2h, 2.5h, 45m, 0. */
+  function fmtCompact(secs) {
+    if (!secs) return '0';
+    if (secs < 60) return Math.round(secs) + 's';
+    if (secs >= 3600) {
+      var h = secs / 3600;
+      return (Math.abs(h - Math.round(h)) < 0.05 ? Math.round(h) : Math.round(h * 10) / 10) + 'h';
+    }
+    return Math.round(secs / 60) + 'm';
+  }
+
   function timeAgo(iso) {
     var diff = Date.now() - new Date(iso).getTime();
     var mins = Math.floor(diff / 60000);
@@ -84,6 +95,19 @@
     return days === 1 ? 'yesterday' : days + 'd ago';
   }
 
+  /* Placeholder rows while a board is loading. */
+  function skeleton(count) {
+    var out = '';
+    for (var i = 0; i < count; i += 1) {
+      out += '<li class="row sk">' +
+        '<span class="row-rank"><span class="sk-line"></span></span>' +
+        '<span class="row-name"><span class="sk-line"></span></span>' +
+        '<span class="row-time"><span class="sk-line"></span></span>' +
+        '</li>';
+    }
+    return out;
+  }
+
   var toastTimer = null;
   function toast(msg) {
     var el = document.getElementById('toast');
@@ -91,7 +115,7 @@
     el.textContent = msg;
     el.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 3200);
+    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 3400);
   }
 
   window.FL = {
@@ -101,7 +125,9 @@
     api: api,
     fmtClock: fmtClock,
     fmtShort: fmtShort,
+    fmtCompact: fmtCompact,
     timeAgo: timeAgo,
+    skeleton: skeleton,
     toast: toast
   };
 }());

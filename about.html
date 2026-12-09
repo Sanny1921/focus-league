@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About - Focus League</title>
 <meta name="description" content="Why Focus League exists: consistency and healthy competition for a student group, with no identities and no login.">
-<meta name="theme-color" content="#07070b">
+<meta name="theme-color" content="#06060a">
+<meta property="og:title" content="About - Focus League">
+<meta property="og:description" content="Consistency and healthy competition for a student group, with no identities and no login.">
+<meta property="og:type" content="website">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body data-page="about">
@@ -15,17 +22,29 @@
 
 <header class="topbar">
   <a class="brand" href="/">
-    <svg viewBox="0 0 32 32" aria-hidden="true" class="brand-mark">
-      <circle cx="16" cy="16" r="12" fill="none" stroke="#8b6bff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="56 20" transform="rotate(-90 16 16)"/>
-      <circle cx="16" cy="16" r="3.2" fill="#ffb057"/>
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="12" fill="none" stroke="#8b6bff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="54 22" transform="rotate(-90 16 16)"/>
+      <circle cx="16" cy="16" r="3.4" fill="#ff8f4d"/>
     </svg>
     <span>Focus League</span>
   </a>
-  <nav class="topnav" aria-label="Main">
-    <a class="nav-link" href="/">Timer</a>
-    <a class="nav-link" href="/leaderboard">Leaderboard</a>
-    <a class="nav-link" href="/stats">My stats</a>
-    <a class="nav-link is-on" aria-current="page" href="/about">About</a>
+  <nav class="topnav" aria-label="Pages">
+    <a class="nav-link" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6v4.6l3 1.9"/></svg>
+      Timer
+    </a>
+    <a class="nav-link" href="/leaderboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5H4.6v1.8A3.4 3.4 0 0 0 8 10.2M17 5h2.4v1.8A3.4 3.4 0 0 1 16 10.2M12 13v4.6M8.6 20.4h6.8"/></svg>
+      Leaderboard
+    </a>
+    <a class="nav-link" href="/stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V6M19 19v-5"/><path d="M3.4 19.6h17.2"/></svg>
+      My stats
+    </a>
+    <a class="nav-link is-on" aria-current="page" href="/about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 11.2v5.2M12 8.2v.1"/></svg>
+      About
+    </a>
   </nav>
 </header>
 
@@ -63,7 +82,7 @@
         </ul>
       </div>
     </div>
-    <p class="muted">The board only means something if the hours are real work, so the timer is for goal-moving work only.</p>
+    <p class="muted" style="margin-top:14px">The board only means something if the hours are real work, so the timer is for goal-moving work only.</p>
   </section>
 
   <section class="card">
@@ -90,18 +109,20 @@
 
 <nav class="tabbar" aria-label="Pages">
   <a class="tab" href="/">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.5V13l2.5 1.8M9 3h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6v4.6l3 1.9"/></svg>
     <span>Timer</span>
   </a>
   <a class="tab" href="/leaderboard">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 5H4.5v2A3.5 3.5 0 0 0 8 10.5M17 5h2.5v2A3.5 3.5 0 0 1 16 10.5M12 13v5M8.5 20.5h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5H4.6v1.8A3.4 3.4 0 0 0 8 10.2M17 5h2.4v1.8A3.4 3.4 0 0 1 16 10.2M12 13v4.6M8.6 20.4h6.8"/></svg>
     <span>Board</span>
   </a>
   <a class="tab" href="/stats">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V6M19 19v-5"/><path d="M3.4 19.6h17.2"/></svg>
     <span>Stats</span>
   </a>
 </nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="/js/common.js" defer></script>
 </body>

@@ -1,5 +1,5 @@
-var CACHE = 'focus-league-v3';
-var ASSETS = ['/', '/leaderboard', '/stats', '/about', '/styles.css', '/js/common.js', '/manifest.webmanifest', '/icon.svg'];
+var CACHE = 'focus-league-v4';
+var ASSETS = ['/', '/leaderboard', '/stats', '/about', '/styles.css', '/js/common.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) {

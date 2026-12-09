@@ -38,9 +38,19 @@ work do not count.
 Mobile uses a bottom tab bar; wide screens get the top nav. Every page is a real
 document (clean URLs on Vercel), so links, back button and refreshes all work.
 
+## Design
+
+Dark surface, one violet accent, and an ember tone reserved for "live" and "you". Inter for
+interface text, JetBrains Mono for numbers (tabular figures everywhere so digits never
+jitter). The timer page leads with the clock: a huge tabular readout, a minute rail under it,
+and a single button that turns ember while a session runs. The board is ranked rows with a
+proportional bar and your own row marked; stats has a real seven-day bar chart with a value
+axis. Mobile gets a floating three-tab bar, wide screens a segmented pill nav with icons.
+Skeleton rows cover the first load, and the toast matches the surfaces.
+
 ## Stack
 
-- Static frontend: `index.html`, `styles.css`, `app.js` (no build step, no framework).
+- Static frontend: the four `.html` pages, `styles.css`, and `js/` (no build step, no framework).
 - API: Vercel serverless functions in `api/`, Node 20, `pg` against Postgres.
 - Database: Supabase Postgres (`db/schema.sql`), direct connection over the pooler.
 
