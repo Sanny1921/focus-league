@@ -2,9 +2,9 @@ const {
   CATEGORIES, UUID_RE, getPool, json, ipHash, randomLabel, sweep,
 } = require('../lib/db');
 
-const DEFAULT_DEVICES_PER_NETWORK_DAY = 6;
+const DEFAULT_DEVICES_PER_NETWORK_DAY = 40;
 
-// Reversible: set DEVICE_CAP_PER_NETWORK_DAY in the deploy env to raise the cap for a
+// Reversible: set DEVICE_CAP_PER_NETWORK_DAY in the deploy env to change the cap for a
 // group launch, unset it to fall back to the default. The guard itself never goes away.
 function devicesPerNetworkDay() {
   const raw = Number.parseInt(process.env.DEVICE_CAP_PER_NETWORK_DAY || '', 10);

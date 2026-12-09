@@ -25,7 +25,8 @@ Live app: <https://focus-league-app.vercel.app>
 - Sessions under 60 seconds are discarded.
 - A single session is capped at 4 hours. A session nobody stops is dropped after 4 hours (counted 0), so an open tab cannot farm hours.
 - A device can count at most 12 hours per day and 24 sessions per day.
-- New devices per network are capped at 6 per day, so one person cannot flood the board.
+- New devices per network are capped at 40 per day, so one person cannot flood the board while
+  a shared campus network still lets a whole floor of people in.
 - Only `ended` sessions with counted time appear on the board.
 
 ## Pages
@@ -73,7 +74,7 @@ Skeleton rows cover the first load, and the toast matches the surfaces.
 | --- | --- |
 | `DATABASE_URL` | Postgres connection string (Supabase pooler, SSL on) |
 | `IP_SALT` | Salt for the hashed IP used by the per-network device cap |
-| `DEVICE_CAP_PER_NETWORK_DAY` | Optional. New browser identities allowed per network per day. Default 6. Raise it for a group launch (e.g. 50) and unset it to go back. |
+| `DEVICE_CAP_PER_NETWORK_DAY` | Optional. New browser identities allowed per network per day. Default 40. Lower it, or raise it further, per deploy. |
 
 ## Run it locally
 
@@ -91,7 +92,7 @@ Create a `.env` file in the project root. It is gitignored, never commit it:
 ```bash
 DATABASE_URL=postgres://user:password@host:5432/postgres   # SSL on for hosted Postgres
 IP_SALT=any-long-random-string                             # salts the hashed IP for the device cap
-# DEVICE_CAP_PER_NETWORK_DAY=50                            # optional, default 6
+# DEVICE_CAP_PER_NETWORK_DAY=40                            # optional, default 40
 ```
 
 Create the tables once, then run the app:
