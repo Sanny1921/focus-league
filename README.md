@@ -33,8 +33,7 @@ work do not count.
 | `/` | Timer, today's quick stats and the top of today's board |
 | `/leaderboard` | Full board, today or this week (`?period=week`) |
 | `/stats` | Your totals, streak, best day, last 7 days, recent sessions |
-| `/how` | What counts, how the board stays honest, privacy |
-| `/about` | Why it exists and how it is built |
+| `/about` | Why it exists, what counts as focus, how it is built |
 
 Mobile uses a bottom tab bar; wide screens get the top nav. Every page is a real
 document (clean URLs on Vercel), so links, back button and refreshes all work.

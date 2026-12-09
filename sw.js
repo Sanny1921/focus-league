@@ -1,5 +1,5 @@
 var CACHE = 'focus-league-v2';
-var ASSETS = ['/', '/leaderboard', '/stats', '/how', '/about', '/styles.css', '/js/common.js', '/manifest.webmanifest', '/icon.svg'];
+var ASSETS = ['/', '/leaderboard', '/stats', '/about', '/styles.css', '/js/common.js', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) {

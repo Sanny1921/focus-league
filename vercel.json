@@ -8,5 +8,12 @@
       "memory": 512,
       "maxDuration": 10
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/how",
+      "destination": "/about",
+      "permanent": true
+    }
+  ]
 }

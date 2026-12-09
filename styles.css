@@ -100,7 +100,7 @@ a { color: inherit; }
   bottom: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 2px;
   padding: 6px max(10px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));
   background: rgba(10, 10, 16, 0.86);
@@ -484,8 +484,8 @@ a.stat:hover { border-color: var(--line-strong); }
 
 .rule-list { margin: 0; padding-left: 18px; color: #cfcfda; font-size: 13.5px; line-height: 1.62; }
 .rule-list li { margin: 5px 0; }
-.card h2.ok { color: #a99cff; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; }
-.card h2.no { color: #ff8f8f; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; }
+.card h2.ok, .card h3.ok { color: #a99cff; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; margin: 0 0 8px; }
+.card h2.no, .card h3.no { color: #ff8f8f; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; margin: 0 0 8px; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 420px) { .two-col { grid-template-columns: 1fr; gap: 4px; } }
 
