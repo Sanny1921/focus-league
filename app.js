@@ -282,9 +282,22 @@
     }
 
     el.empty.hidden = true;
-    el.boardMeta.textContent = data.total + (data.total === 1 ? ' person' : ' people') +
-      (state.period === 'day' ? ' on the board today.' : ' on the board this week.') +
-      (data.you ? ' You are #' + data.you.rank + '.' : '');
+    var meta = data.total + (data.total === 1 ? ' person' : ' people') +
+      (state.period === 'day' ? ' on the board today.' : ' on the board this week.');
+    if (data.you) {
+      if (data.you.rank === 1) {
+        meta += ' You are #1. Hold it.';
+      } else {
+        var above = null;
+        for (var i = 0; i < entries.length; i += 1) {
+          if (entries[i].rank === data.you.rank - 1) { above = entries[i]; break; }
+        }
+        meta += ' You are #' + data.you.rank + (above
+          ? ', ' + fmtShort(Math.max(0, above.secs - data.you.secs)) + ' behind #' + above.rank + '.'
+          : '.');
+      }
+    }
+    el.boardMeta.textContent = meta;
 
     entries.forEach(function (entry, index) {
       var li = document.createElement('li');
