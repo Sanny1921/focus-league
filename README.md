@@ -62,6 +62,7 @@ document (clean URLs on Vercel), so links, back button and refreshes all work.
 | --- | --- |
 | `DATABASE_URL` | Postgres connection string (Supabase pooler, SSL on) |
 | `IP_SALT` | Salt for the hashed IP used by the per-network device cap |
+| `DEVICE_CAP_PER_NETWORK_DAY` | Optional. New browser identities allowed per network per day. Default 6. Raise it for a group launch (e.g. 50) and unset it to go back. |
 
 ## Local development
 

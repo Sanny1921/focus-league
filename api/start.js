@@ -2,7 +2,15 @@ const {
   CATEGORIES, UUID_RE, getPool, json, ipHash, randomLabel, sweep,
 } = require('../lib/db');
 
-const MAX_DEVICES_PER_IP_DAY = 6;
+const DEFAULT_DEVICES_PER_NETWORK_DAY = 6;
+
+// Reversible: set DEVICE_CAP_PER_NETWORK_DAY in the deploy env to raise the cap for a
+// group launch, unset it to fall back to the default. The guard itself never goes away.
+function devicesPerNetworkDay() {
+  const raw = Number.parseInt(process.env.DEVICE_CAP_PER_NETWORK_DAY || '', 10);
+  if (Number.isFinite(raw) && raw >= 1 && raw <= 500) return raw;
+  return DEFAULT_DEVICES_PER_NETWORK_DAY;
+}
 const DAILY_SECONDS_CAP = 12 * 3600;
 const DAILY_SESSION_CAP = 24;
 
@@ -28,10 +36,12 @@ module.exports = async (req, res) => {
         "select count(*)::int as n from devices where ip_hash = $1 and created_at > now() - interval '1 day'",
         [ip]
       );
-      if (ipCount.rows[0].n >= MAX_DEVICES_PER_IP_DAY) {
+      const cap = devicesPerNetworkDay();
+      if (ipCount.rows[0].n >= cap) {
         return json(res, 429, {
           error: 'too_many_devices',
-          message: 'Too many new devices from this network today. Try again tomorrow.',
+          message: 'Too many new devices from this network today. On shared Wi-Fi? Try mobile data for a minute, or try again later.',
+          cap,
         });
       }
       let label = randomLabel();
