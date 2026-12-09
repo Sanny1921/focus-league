@@ -7,6 +7,8 @@ Start the clock only for work that moves your goals: competitive programming, op
 and GSoC, your own AI/ML tracks, speaking practice. Assignments, event planning and busy
 work do not count.
 
+Live app: <https://focus-league-app.vercel.app>
+
 ## What it does
 
 - **No accounts.** A random device id lives in `localStorage`. Clearing site data gives you
@@ -40,10 +42,10 @@ document (clean URLs on Vercel), so links, back button and refreshes all work.
 
 ## Design
 
-Dark surface, one violet accent, and an ember tone reserved for "live" and "you". Inter for
+Warm charcoal surfaces, one amber accent, and a coral tone reserved for a live session. Inter for
 interface text, JetBrains Mono for numbers (tabular figures everywhere so digits never
 jitter). The timer page leads with the clock: a huge tabular readout, a minute rail under it,
-and a single button that turns ember while a session runs. The board is ranked rows with a
+and a single button that turns coral while a session runs. The board is ranked rows with a
 proportional bar and your own row marked; stats has a real seven-day bar chart with a value
 axis. Mobile gets a floating three-tab bar, wide screens a segmented pill nav with icons.
 Skeleton rows cover the first load, and the toast matches the surfaces.
@@ -73,14 +75,35 @@ Skeleton rows cover the first load, and the toast matches the surfaces.
 | `IP_SALT` | Salt for the hashed IP used by the per-network device cap |
 | `DEVICE_CAP_PER_NETWORK_DAY` | Optional. New browser identities allowed per network per day. Default 6. Raise it for a group launch (e.g. 50) and unset it to go back. |
 
-## Local development
+## Run it locally
+
+You need Node 20 or newer, a Postgres database (any Postgres works, Supabase free tier is
+what this runs on), and the Vercel CLI.
 
 ```bash
+git clone https://github.com/imutkarshh07/focus-league.git
+cd focus-league
 npm install
-# create the tables once
-psql "$DATABASE_URL" -f db/schema.sql
-npx vercel dev
 ```
+
+Create a `.env` file in the project root. It is gitignored, never commit it:
+
+```bash
+DATABASE_URL=postgres://user:password@host:5432/postgres   # SSL on for hosted Postgres
+IP_SALT=any-long-random-string                             # salts the hashed IP for the device cap
+# DEVICE_CAP_PER_NETWORK_DAY=50                            # optional, default 6
+```
+
+Create the tables once, then run the app:
+
+```bash
+psql "$DATABASE_URL" -f db/schema.sql
+npx vercel dev        # serves the four pages and the /api functions on localhost
+```
+
+The pages are plain static files with no build step. If you only need the frontend, any
+static server works, but the API calls need `vercel dev` (or another server that maps
+`/api/*` to the functions in `api/`).
 
 ## Deploy
 
@@ -89,3 +112,28 @@ npx vercel --prod
 ```
 
 Set `DATABASE_URL` and `IP_SALT` in the project environment first.
+
+## Contributing
+
+Issues and pull requests are open to anyone. This is a small project for a student group,
+so keep changes focused and explain them.
+
+- **Bugs, ideas, questions:** open an issue at
+  <https://github.com/imutkarshh07/focus-league/issues>. Say what you did, what you
+  expected and what happened. Screenshots help, especially on a phone.
+- **Fixes and features:** fork the repo, branch off `main`, and open a pull request against
+  `main`. Describe what changed and why. For anything visual, include a screenshot at 390px
+  and at 1280px, since the app is designed mobile first.
+- **Good first contributions:** copy fixes, accessibility and contrast fixes, mobile layout
+  polish, keyboard focus states, performance, and small tests.
+
+Two things are out of scope, because they are the point of the project:
+
+1. No accounts, profiles, names, avatars, comments, tracking, analytics or ads. The board is
+   anonymous by design: a random tag per browser and hours, nothing else.
+2. No loosening of the anti-abuse rules: sessions are timed on the server, one session is
+   capped at 4 hours, a device counts at most 12 hours and 24 sessions a day, and new
+   devices per network are capped.
+
+By contributing you agree your changes are licensed under the same terms as the rest of the
+repository.
