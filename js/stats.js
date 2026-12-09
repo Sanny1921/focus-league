@@ -29,12 +29,12 @@
   }
 
   function renderMe(me) {
-    el.tag.textContent = 'Anon ' + (me.label || '----');
+    el.tag.textContent = me.label ? 'Anon ' + me.label : 'anonymous';
     el.today.textContent = FL.fmtShort(me.today);
     el.week.textContent = FL.fmtShort(me.week);
     el.streak.textContent = me.streak ? me.streak + 'd' : '0d';
     el.best.textContent = FL.fmtShort(me.best);
-    el.weekNote.textContent = me.rankToday ? 'Rank #' + me.rankToday + ' today' : '';
+    el.weekNote.textContent = me.rankToday ? 'Rank #' + me.rankToday + ' today' : 'no rank yet';
   }
 
   function renderHistory(data) {
@@ -42,6 +42,9 @@
     (data.days || []).forEach(function (d) { byDay[d.d] = d.secs; });
 
     var days = data.last7 || [];
+    var weekTotal = 0;
+    days.forEach(function (d) { weekTotal += byDay[d] || 0; });
+    if (!weekTotal) el.weekNote.textContent = 'nothing logged yet';
     var max = 1;
     days.forEach(function (d) { if (byDay[d] > max) max = byDay[d]; });
 
